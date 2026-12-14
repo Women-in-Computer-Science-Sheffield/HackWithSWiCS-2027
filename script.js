@@ -39,7 +39,7 @@ const countdown = () => {
     }
 
 };
-
+// anni was here
 // run the countdown every second & call immediately 
 setInterval(countdown, 1000);
 countdown();
