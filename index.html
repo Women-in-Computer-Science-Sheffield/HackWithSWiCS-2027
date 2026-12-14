@@ -6,6 +6,9 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Hack With SWiCS</title>
 	<link rel="icon" type="image/png" href="images/logo-swics.png">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@800&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="style.css">
 
 </head>
@@ -29,27 +32,29 @@
 
 	</nav>
 
-	<main>
+	<header class="hero">
+		<div class="hero-top">
+			<h1 class="hero-title">Hack With SWiCS</h1>
 
-		<div class="heading">
-			<h1><span>Hack With </span>SWiCS</h1>
-		</div>
-
-		<div class="hackday-banner">
-			<span class="banner-label">An</span>
-
-			<div class="hackday-logos">
-				<img
-					src="https://static.mlh.io/brand-assets/logo/official/mlh-logo-color.png?_gl=1*1vpb1sj*_ga*MTQwNjQwODAzNi4xNzY0Nzg3MzA2*_ga_E5KT6TC4TK*czE3Njk3OTg1NzQkbzQ0JGcwJHQxNzY5Nzk4NTc0JGo2MCRsMCRoMA.."
-					alt="MLH" class="brand-logo mlh-logo">
-				<span>×</span>
-				<img src="images/logo-gemini.png" alt="Gemini" class="brand-logo gemini-logo">
+			<div class="hero-details">
+				<span class="hero-detail">
+					<svg viewBox="0 0 24 24" aria-hidden="true">
+						<rect x="3" y="5" width="18" height="16" rx="2" />
+						<path d="M3 10h18M8 3v4M16 3v4" />
+					</svg>
+					Saturday 27th February 2027
+				</span>
+				<a class="hero-detail" href="https://maps.app.goo.gl/hMScs6vH6VJ5tgT87" target="_blank" rel="noreferrer">
+					<svg viewBox="0 0 24 24" aria-hidden="true">
+						<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
+						<circle cx="12" cy="9.5" r="2.5" />
+					</svg>
+					The Diamond, University of Sheffield
+				</a>
 			</div>
-
-			<span class="banner-label">Hack Day</span>
 		</div>
 
-		<div class="countdown">
+		<div class="countdown" aria-label="Countdown to Hack With SWiCS">
 			<div class="countdown-num">
 				<span id="days">00</span>
 				<p>Days</p>
@@ -66,6 +71,23 @@
 				<span id="seconds">00</span>
 				<p>Sec</p>
 			</div>
+		</div>
+	</header>
+
+	<main>
+
+		<div class="hackday-banner">
+			<span class="banner-label">An</span>
+
+			<div class="hackday-logos">
+				<img
+					src="https://static.mlh.io/brand-assets/logo/official/mlh-logo-color.png?_gl=1*1vpb1sj*_ga*MTQwNjQwODAzNi4xNzY0Nzg3MzA2*_ga_E5KT6TC4TK*czE3Njk3OTg1NzQkbzQ0JGcwJHQxNzY5Nzk4NTc0JGo2MCRsMCRoMA.."
+					alt="MLH" class="brand-logo mlh-logo">
+				<span>×</span>
+				<img src="images/logo-gemini.png" alt="Gemini" class="brand-logo gemini-logo">
+			</div>
+
+			<span class="banner-label">Hack Day</span>
 		</div>
 
 		<hr>
