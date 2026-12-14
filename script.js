@@ -14,7 +14,7 @@ document.querySelectorAll(".nav-links a").forEach(link => {
 
 const countdown = () => {
     // set hackathon date using GMT timezone
-    const countDate = new Date("February 20, 2027 10:00:00 GMT").getTime();
+    const countDate = new Date("February 27, 2027 09:00:00 GMT").getTime();
     const now = new Date().getTime();
     const gap = countDate - now;
 
@@ -39,7 +39,7 @@ const countdown = () => {
     }
 
 };
-// anni was here
+
 // run the countdown every second & call immediately 
 setInterval(countdown, 1000);
 countdown();
