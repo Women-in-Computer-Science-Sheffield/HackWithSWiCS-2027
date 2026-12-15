@@ -43,3 +43,28 @@ const countdown = () => {
 // run the countdown every second & call immediately 
 setInterval(countdown, 1000);
 countdown();
+// photo bridge: arrow buttons move one window at a time
+const bridgeTrack = document.getElementById("bridge-track");
+const bridgePrev = document.getElementById("bridge-prev");
+const bridgeNext = document.getElementById("bridge-next");
+
+if (bridgeTrack && bridgePrev && bridgeNext) {
+    const step = () => {
+        const span = bridgeTrack.querySelector(".bridge-span");
+        const gap = parseFloat(getComputedStyle(bridgeTrack).columnGap) || 0;
+        return span ? span.offsetWidth + gap : bridgeTrack.clientWidth;
+    };
+
+    // grey out an arrow when there is nothing further in that direction
+    const updateBridgeButtons = () => {
+        const maxScroll = bridgeTrack.scrollWidth - bridgeTrack.clientWidth;
+        bridgePrev.disabled = bridgeTrack.scrollLeft <= 2;
+        bridgeNext.disabled = bridgeTrack.scrollLeft >= maxScroll - 2;
+    };
+
+    bridgePrev.addEventListener("click", () => bridgeTrack.scrollBy({ left: -step() }));
+    bridgeNext.addEventListener("click", () => bridgeTrack.scrollBy({ left: step() }));
+    bridgeTrack.addEventListener("scroll", updateBridgeButtons, { passive: true });
+    window.addEventListener("resize", updateBridgeButtons);
+    updateBridgeButtons();
+}

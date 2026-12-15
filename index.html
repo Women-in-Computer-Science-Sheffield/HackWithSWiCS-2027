@@ -5,7 +5,9 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Hack With SWiCS</title>
-	<link rel="icon" type="image/png" href="images/logo-swics.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+	<link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
+	<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@800&display=swap" rel="stylesheet">
@@ -14,7 +16,6 @@
 </head>
 
 <body id="home">
-	<div class="bg-watercolour"></div>
 
 	<nav class="navbar" id="navbar">
 		<!-- hamburger menu icon for mobile view -->
@@ -23,16 +24,22 @@
 		<!-- navigation links -->
 		<div class="nav-links">
 			<a href="#home" class="active">Home</a>
+			<a href="#photos">Photos</a>
 			<a href="#partners">Partners</a>
 			<a href="#schedule">Schedule</a>
 			<a href="#faq">FAQ</a>
 			<a href="#contact">Contact</a>
 		</div>
 
+		<!-- placeholder: not wired up yet -->
+		<button type="button" class="nav-cta">Register Interest</button>
+
 
 	</nav>
 
 	<header class="hero">
+		<svg class="hero-circuit hero-circuit-left" viewBox="0 0 800 340" aria-hidden="true" focusable="false"><g class="circuit-traces"><path d="M14 117H128L332 4"/><path d="M0 188H196L318 117H666"/><path d="M434 205H666"/><circle cx="400" cy="205" r="23"/><path d="M0 270H116"/><circle cx="150" cy="270" r="23"/></g><path class="circuit-pulse" d="M0 188H196L318 117H666" pathLength="100"/></svg>
+		<svg class="hero-circuit hero-circuit-right" viewBox="0 0 800 340" aria-hidden="true" focusable="false"><g class="circuit-traces"><path d="M192 75H456"/><circle cx="490" cy="75" r="23"/><path d="M88 152H334" stroke-linecap="round"/><path d="M546 152L652 90H800" stroke-linecap="round"/><circle cx="414" cy="230" r="23"/><path d="M448 230H552L694 145H784"/><circle cx="668" cy="270" r="23"/><path d="M702 270H800"/></g><path class="circuit-pulse" d="M448 230H552L694 145H784" pathLength="100"/></svg>
 		<div class="hero-top">
 			<h1 class="hero-title">Hack With SWiCS</h1>
 
@@ -44,7 +51,7 @@
 					</svg>
 					Saturday 27th February 2027
 				</span>
-				<a class="hero-detail" href="https://maps.app.goo.gl/hMScs6vH6VJ5tgT87" target="_blank" rel="noreferrer">
+				<a class="hero-detail" href="https://maps.google.com/?cid=6997631897679522285" target="_blank" rel="noreferrer">
 					<svg viewBox="0 0 24 24" aria-hidden="true">
 						<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
 						<circle cx="12" cy="9.5" r="2.5" />
@@ -75,6 +82,8 @@
 	</header>
 
 	<main>
+		<section class="band band-light" id="about">
+		<div class="band-inner">
 
 		<div class="hackday-banner">
 			<span class="banner-label">An</span>
@@ -90,20 +99,18 @@
 			<span class="banner-label">Hack Day</span>
 		</div>
 
-		<hr>
 
 		<div class="cta-container">
-			<a href="https://events.mlh.io/events/13560-hack-with-swics" class="reg-button">
-				<span class="btn-text">Register now via MLH</span>
+			<!-- placeholder: not wired up yet -->
+			<button type="button" class="reg-button">
+				<span class="btn-text">Register your interest now</span>
 				<span class="btn-icon">→</span>
-			</a>
-			<p class="reg-note">Limited tickets available!</p>
+			</button>
 		</div>
 
 
-		<hr>
 
-		<section>
+		<div class="about-text">
 			<h2 class="subheading">Join us on 27th February 2027!</h2>
 
 			<p class="intro">
@@ -117,8 +124,8 @@
 				of fellow students.
 			</p>
 			<p class="intro">
-				We welcome beginners, first-time hackers, and students from all
-				backgrounds, especially those from underrepresented groups in STEM :).
+				We welcome beginners, first-time hackers, and students from all backgrounds,
+				especially those from underrepresented groups in STEM :).
 			</p>
 			<p class="intro">
 				We'll be located in the university's iconic Diamond building, only 15 minutes away from
@@ -127,121 +134,175 @@
 				stations via public transport.
 			</p>
 
-			<iframe
-				src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2379.84938545933!2d-1.4819343000000003!3d53.381744299999994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48797881e28b3e81%3A0x611c9522ca2169ed!2sThe%20Diamond!5e0!3m2!1sen!2suk!4v1768354907625!5m2!1sen!2suk"
-				width="90%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
-				referrerpolicy="no-referrer-when-downgrade">
-			</iframe>
+		</div>
+
+		</div>
 		</section>
 
-		<hr>
 
-		<section id="partners">
+		<section class="band band-mid" id="photos">
+		<div class="band-inner">
+
+		<!-- photos from previous hackathons, in windows along a bridge
+		     to add a photo: put it in images/photos/ and swap a placeholder line for
+		     <img class="window-body" src="images/photos/your-photo.jpg" alt="describe the photo">
+		     (the text in each window-bar is the window's title, change it to anything) -->
+		<div class="photos">
+			<div class="heading">
+				<h2>Previously...</h2>
+			</div>
+
+			<div class="bridge-gallery">
+				<div class="bridge-track" id="bridge-track" tabindex="0" aria-label="Photos from previous Hack With SWiCS events">
+				<div class="bridge-span">
+					<figure class="window">
+						<div class="window-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>photo_01.jpg</div>
+						<div class="window-body window-placeholder" aria-hidden="true"></div>
+					</figure>
+					<div class="bridge-posts" aria-hidden="true"></div>
+				</div>
+				<div class="bridge-span">
+					<figure class="window">
+						<div class="window-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>photo_02.jpg</div>
+						<div class="window-body window-placeholder" aria-hidden="true"></div>
+					</figure>
+					<div class="bridge-posts" aria-hidden="true"></div>
+				</div>
+				<div class="bridge-span">
+					<figure class="window">
+						<div class="window-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>photo_03.jpg</div>
+						<div class="window-body window-placeholder" aria-hidden="true"></div>
+					</figure>
+					<div class="bridge-posts" aria-hidden="true"></div>
+				</div>
+				<div class="bridge-span">
+					<figure class="window">
+						<div class="window-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>photo_04.jpg</div>
+						<div class="window-body window-placeholder" aria-hidden="true"></div>
+					</figure>
+					<div class="bridge-posts" aria-hidden="true"></div>
+				</div>
+				<div class="bridge-span">
+					<figure class="window">
+						<div class="window-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>photo_05.jpg</div>
+						<div class="window-body window-placeholder" aria-hidden="true"></div>
+					</figure>
+					<div class="bridge-posts" aria-hidden="true"></div>
+				</div>
+				<div class="bridge-span">
+					<figure class="window">
+						<div class="window-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>photo_06.jpg</div>
+						<div class="window-body window-placeholder" aria-hidden="true"></div>
+					</figure>
+					<div class="bridge-posts" aria-hidden="true"></div>
+				</div>
+				</div>
+
+				<div class="bridge-controls">
+					<button type="button" class="bridge-btn" id="bridge-prev" aria-label="Previous photo">&larr;</button>
+					<button type="button" class="bridge-btn" id="bridge-next" aria-label="Next photo">&rarr;</button>
+				</div>
+			</div>
+		</div>
+		</div>
+		</section>
+
+
+		<section class="band band-dark" id="partners">
+		<div class="band-inner">
 			<div class="heading">
 				<h1>Partners</h1>
 			</div>
 			<p class="intro">SWiCS is proud to partner with the following organisations and societies, who share our commitment to inclusivity. Huge thanks to them for making Hack With SWiCS possible!</p>
 			
-			<div class="partners-logos">
-				<div>
-					<img src="https://static.mlh.io/brand-assets/logo/official/mlh-logo-color.png?_gl=1*1vpb1sj*_ga*MTQwNjQwODAzNi4xNzY0Nzg3MzA2*_ga_E5KT6TC4TK*czE3Njk3OTg1NzQkbzQ0JGcwJHQxNzY5Nzk4NTc0JGo2MCRsMCRoMA.."
-						alt="MLH Logo" class="partner-logo">
-				</div>
-				<div>
-					<img src="https://cdn.hackathons.org.uk/logo/Black.png" alt="HackathonsUK Logo" class="partner-logo">
-				</div>
-				<!-- Change this -->
-				<div>
-					<img src="images/logo-fintech.png" alt="FinTech Society Logo" class="partner-logo" id="fintech-logo">
+			<p class="email-us">Interested in supporting our inaugural event? Click the empty spot below to email us!</p>
+
+			<!-- sponsors & partners. to add one: copy a .logo-card into that row and change the link, label & image
+			     (a new sponsor can replace the "Your logo here" spot) -->
+			<div class="logo-group" role="group" aria-labelledby="sponsors-label">
+				<h3 class="logo-label" id="sponsors-label">Sponsored by</h3>
+				<div class="logo-grid logo-grid-sponsors">
+					<a class="logo-card logo-card-empty" href="mailto:womenincs@sheffield.ac.uk?subject=Hack%20With%20SWiCS%20%2727%20Sponsorship%3A%20%5BYour%20Organisation%5D" aria-label="Your logo here: email us about sponsoring">Your logo here</a>
 				</div>
 			</div>
 
-			<hr>
+			<div class="truss-divider" aria-hidden="true"></div>
 
-			<p class="email-us">Interested in supporting our inaugural event? Email us below:</p>
-			<a href="mailto:womenincs@sheffield.ac.uk?subject=Hack%20With%20SWiCS%20%2727%20Sponsorship%3A%20%5BYour%20Organisation%5D"
-				class="sponsor-button">
-				<h2 class="subheading">Become a Sponsor!</h2>
-			</a>
+			<div class="logo-group" role="group" aria-labelledby="partners-label">
+				<h3 class="logo-label" id="partners-label">Partnering with...</h3>
+				<div class="logo-grid logo-grid-partners">
+					<a class="logo-card" href="https://mlh.io" target="_blank" rel="noreferrer" aria-label="MLH (opens in a new tab)"><img src="https://static.mlh.io/brand-assets/logo/official/mlh-logo-color.png?_gl=1*1vpb1sj*_ga*MTQwNjQwODAzNi4xNzY0Nzg3MzA2*_ga_E5KT6TC4TK*czE3Njk3OTg1NzQkbzQ0JGcwJHQxNzY5Nzk4NTc0JGo2MCRsMCRoMA.." alt=""></a>
+					<a class="logo-card" href="https://gemini.google.com" target="_blank" rel="noreferrer" aria-label="Gemini (opens in a new tab)"><img src="images/logo-gemini.png" alt=""></a>
+					<a class="logo-card" href="https://hackathons.org.uk" target="_blank" rel="noreferrer" aria-label="Hackathons UK (opens in a new tab)"><img src="https://cdn.hackathons.org.uk/logo/Black.png" alt=""></a>
+				</div>
+			</div>
+		</div>
+
 		</section>
 
-		<hr>
 
-		<section id="schedule">
+		<section class="band band-light" id="schedule">
+		<div class="band-inner">
 			<div class="heading">
 				<h1><span>Event </span>Schedule</h1>
 			</div>
-			<p class="intro">Here's what to expect at Hack With SWiCS 2027:</p>
-			<div class="roadmap-container">
-				<div class="roadmap-item">
-					<div class="roadmap-dot"></div>
-					<div class="roadmap-content">
-						<h3>10:00 AM</h3>
-						<p>Doors Open &amp; Check-in</p>
-					</div>
+			<p class="intro">Here's how the day will run:</p>
+
+			<div class="day-plan">
+				<!-- arch over the day: the bridge's top chord, and the sun's path from morning to evening -->
+				<div class="day-arch" aria-hidden="true">
+					<svg viewBox="0 0 1000 130" preserveAspectRatio="none">
+						<path d="M0 125Q500-115 1000 125" />
+					</svg>
+					<span class="day-node day-node-morning"></span>
+					<span class="day-node day-node-midday"></span>
+					<span class="day-node day-node-evening"></span>
 				</div>
-				<div class="roadmap-item">
-					<div class="roadmap-dot"></div>
-					<div class="roadmap-content">
-						<h3>10:30 AM</h3>
-						<p>Opening Ceremony &amp; Team Formation</p>
+
+				<div class="day-part">
+					<div class="day-part-header">
+						<h3>Morning</h3>
+						<span class="day-time">From 9:00 AM</span>
 					</div>
+					<ul>
+						<li>Doors open &amp; check-in</li>
+						<li>Team building</li>
+						<li>Opening ceremony</li>
+					</ul>
 				</div>
-				<div class="roadmap-item">
-					<div class="roadmap-dot"></div>
-					<div class="roadmap-content">
-						<h3>11:00 AM</h3>
-						<p>Hacking Begins!</p>
+
+				<div class="day-part">
+					<div class="day-part-header">
+						<h3>During the day</h3>
+						<span class="day-time">All day</span>
 					</div>
+					<ul>
+						<li>Hacking!</li>
+						<li>Lunch</li>
+						<li>Workshops</li>
+					</ul>
 				</div>
-				<div class="roadmap-item">
-					<div class="roadmap-dot"></div>
-					<div class="roadmap-content">
-						<h3>1:00 PM</h3>
-						<p>Lunch &amp; Partner Workshops</p>
+
+				<div class="day-part">
+					<div class="day-part-header">
+						<h3>Evening</h3>
+						<span class="day-time">Until 9:00 PM</span>
 					</div>
-				</div>
-				<div class="roadmap-item">
-					<div class="roadmap-dot"></div>
-					<div class="roadmap-content">
-						<h3>5:00 PM</h3>
-						<p>Project Submissions Close</p>
-					</div>
-				</div>
-				<div class="roadmap-item">
-					<div class="roadmap-dot"></div>
-					<div class="roadmap-content">
-						<h3>5:15 PM</h3>
-						<p>Dinner Served</p>
-					</div>
-				</div>
-				<div class="roadmap-item">
-					<div class="roadmap-dot"></div>
-					<div class="roadmap-content">
-						<h3>6:00 PM</h3>
-						<p>Demos &amp; Judging</p>
-					</div>
-				</div>
-				<div class="roadmap-item">
-					<div class="roadmap-dot"></div>
-					<div class="roadmap-content">
-						<h3>7:00 PM</h3>
-						<p>Awards &amp; Closing Ceremony</p>
-					</div>
-				</div>
-				<div class="roadmap-item">
-					<div class="roadmap-dot"></div>
-					<div class="roadmap-content">
-						<h3>8:00 PM</h3>
-						<p>Doors Close</p>
-					</div>
+					<ul>
+						<li>Demos &amp; judging</li>
+						<li>Dinner</li>
+						<li>Closing ceremony</li>
+					</ul>
 				</div>
 			</div>
+
+			<p class="day-plan-note">Exact times will be confirmed closer to the day.</p>
+		</div>
 		</section>
 
-		<hr>
 
-		<section id="faq">
+		<section class="band band-dark" id="faq">
+		<div class="band-inner">
 			<div class="heading">
 				<h1>FAQ</h1>
 			</div>
@@ -259,6 +320,11 @@
 					<div class="faq-content">
 						<p><b>The Diamond (University of Sheffield)</b></p>
 						<p>32 Leavygreave Rd, Broomhall, Sheffield, S3 7RD</p>
+						<iframe
+							src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2379.84938545933!2d-1.4819343000000003!3d53.381744299999994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48797881e28b3e81%3A0x611c9522ca2169ed!2sThe%20Diamond!5e0!3m2!1sen!2suk!4v1768354907625!5m2!1sen!2suk"
+							class="map" title="Map of The Diamond, University of Sheffield" width="100%" height="350"
+							allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+						</iframe>
 					</div>
 				</details>
 				<details class="faq-item">
@@ -306,12 +372,13 @@
 			</div>
 
 
+		</div>
 		</section>
 
 
-		<hr>
 
-		<section id="contact">
+		<section class="band band-light" id="contact">
+		<div class="band-inner">
 			<div class="heading">
 				<h1><span>Contact </span>SWiCS</h1>
 			</div>
@@ -322,11 +389,10 @@
 					<h2>Get in touch:</h2>
 					<ul class="contact-list">
 						<li>
-							<!-- Change this link -->
-							<p><strong>Discord:</strong> <a href="https://discord.gg/EaGvEySPPH" class="link" target="_blank"
-									rel="noreferrer">Hack With SWiCS</a></p>
+							<!-- server not live yet; when it is, swap "Live soon..." back to:
+							     <a href="https://discord.gg/EaGvEySPPH" class="link" target="_blank" rel="noreferrer">Hack With SWiCS</a> -->
+							<p><strong>Discord:</strong> Live soon...</p>
 						</li>
-						<li>
 						<li>
 							<p><strong>Instagram:</strong> <a href="https://instagram.com/sheffieldwics" class="link" target="_blank"
 									rel="noreferrer">sheffieldwics</a></p>
@@ -346,6 +412,7 @@
 				</div>
 			</div>
 
+		</div>
 		</section>
 
 	</main>
@@ -363,6 +430,7 @@
 		<small>
 			&copy; 2026 Sheffield Women In Computer Science Society
 		</small>
+		<p class="sign-off"><span>Made with <span class="heart" role="img" aria-label="love">&hearts;</span> by SWiCS</span></p>
 	</footer>
 
 	<script src="script.js"></script>
