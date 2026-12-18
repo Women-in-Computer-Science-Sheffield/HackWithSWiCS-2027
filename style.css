@@ -12,15 +12,27 @@
     --off-white: #f5f5f5;
     --off-black: #222;
 
-    --swics-bright-accent: #af6cee;
-    --swics-blue-accent: #3f37a9;
-    --swics-light-accent: #ae9fcd;
-    --swics-dark-accent: #4c2d70;
-    --swics-medium-accent: #7145ad;
+    --swics-bright-accent: #7968ae;
+    --swics-blue-accent: #4a316d;
+    --swics-light-accent: #cac7e4;
+    --swics-dark-accent: #371f51;
+    --swics-medium-accent: #3e2061;
 
-    --green-accent: #a8d5ba;
-    --pink-accent: #ce89b8;
+    /* sampled from the bridge banner artwork */
+    --bridge-beam: #7968ae;
+    --bridge-dark: #3e2061;
+    --bridge-light: #cac7e4;
 
+    /* small warm accents, used sparingly against the purples */
+    --accent-sun: #ffd166;
+    --accent-coral: #ff8fa3;
+
+    --nav-height: 76px;
+
+    /* translucent lavender for cards & borders on the dark background */
+    --card-bg: rgba(202, 199, 228, 0.06);
+    --card-bg-hover: rgba(202, 199, 228, 0.12);
+    --card-border: rgba(202, 199, 228, 0.18);
 }
 
 * {
@@ -32,14 +44,15 @@
 html {
     scroll-behavior: smooth;
     /* padding to account for the nav bar on scroll */
-    scroll-padding-top: 80px;
+    scroll-padding-top: calc(var(--nav-height) + 20px);
     overflow-x: hidden;
 }
 
 body {
     font-family: "body-font", sans-serif;
-    background-color: var(--off-white);
-    color: var(--off-black);
+    /* the whole page continues the dark purple of the bridge banner */
+    background-color: var(--bridge-dark);
+    color: var(--bridge-light);
     text-align: center;
     overflow-x: hidden;
     position: relative;
@@ -50,82 +63,15 @@ body {
     max-width: 100vw;
 }
 
-body::before,
-body::after,
-.bg-watercolour {
-    content: "";
-    position: fixed;
-    width: 80vw;
-    height: 80vw;
-    border-radius: 50%;
-    opacity: 0.4;
-    filter: blur(100px);
-    pointer-events: none;
-    z-index: -1;
-}
-
-body::before {
-    background: var(--pink-accent);
-    top: -10%;
-    left: -10%;
-    animation: float-A 15s ease-in-out infinite alternate;
-}
-
-body::after {
-    background: var(--green-accent);
-    bottom: -10%;
-    right: -10%;
-    animation: float-B 20s ease-in-out infinite alternate;
-}
-
-.bg-watercolour {
-    position: fixed;
-    background: var(--swics-blue-accent);
-    top: 10%;
-    right: 10%;
-    width: 60vw;
-    height: 60vw;
-    animation: float-C 18s ease-in-out infinite alternate;
-}
-
-@keyframes float-A {
-    0% {
-        transform: translate(0, 0) scale(1);
-    }
-
-    100% {
-        transform: translate(15%, 20%) scale(1.2);
-    }
-}
-
-@keyframes float-B {
-    0% {
-        transform: translate(0, 0) scale(1.2);
-    }
-
-    100% {
-        transform: translate(-20%, -15%) scale(1);
-    }
-}
-
-@keyframes float-C {
-    0% {
-        transform: translate(0, 0);
-    }
-
-    100% {
-        transform: translate(-10%, 30%);
-    }
-}
-
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-    color: var(--swics-dark-accent);
-    font-family: "display-font", monospace, serif;
+    color: var(--bridge-light);
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 800;
 }
 
 h1 {
@@ -143,11 +89,6 @@ p {
 }
 
 main {
-    max-width: 1200px;
-    /* increased top margin to account for fixed 60px navbar */
-    margin: 80px auto 20px auto;
-    padding: 0 20px;
-    min-height: 100vh;
     flex: 1;
     width: 100%;
     box-sizing: border-box;
@@ -167,76 +108,128 @@ main {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: var(--swics-dark-accent);
-    box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.1);
-    height: 60px;
+    background-color: var(--bridge-light);
+    /* beam-coloured edge keeps the bar distinct over the lavender bands */
+    border-bottom: 4px solid var(--bridge-beam);
+    box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.15);
+    height: var(--nav-height);
     margin: 0;
+    gap: 24px;
 }
 
 .nav-links {
     /* default to horizontal nav layout on desktop */
     display: flex;
-    gap: 15px;
+    gap: 12px;
 }
 
 .navbar a {
     font-family: "display-font", monospace, serif;
-    color: var(--off-white);
-    padding: 14px 16px;
+    color: var(--bridge-dark);
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-size: 1.15rem;
     text-decoration: none;
     white-space: nowrap;
+    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-.navbar a:hover {
-    transition: background-color 0.5s ease, color 0.2s ease;
-    background-color: var(--swics-bright-accent);
-    color: var(--swics-dark-accent);
+/* dark pill on hover, contrasting with the light bar */
+.navbar a:hover,
+.navbar a:focus-visible {
+    background-color: var(--bridge-dark);
+    color: var(--bridge-light);
+    outline: none;
 }
 
 .navbar a:active {
-    background-color: var(--swics-bright-accent);
+    background-color: var(--swics-dark-accent);
     color: var(--off-white);
+}
+
+/* "Register Interest" call-to-action (placeholder, no action yet) */
+.nav-cta {
+    font-family: "display-font", monospace, serif;
+    font-size: 1.05rem;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    padding: 12px 24px;
+    border: 2px solid var(--bridge-beam);
+    border-radius: 50px;
+    background-color: var(--bridge-beam);
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.nav-cta:hover,
+.nav-cta:focus-visible {
+    background-color: var(--bridge-dark);
+    border-color: var(--bridge-dark);
+    color: var(--bridge-light);
+    transform: translateY(-1px);
+    outline: none;
+}
+
+.nav-cta:active {
+    transform: translateY(0);
 }
 
 .navbar .menu-icon {
     display: none;
     padding: 0 16px;
     height: 50px;
-    color: var(--off-white);
+    color: var(--bridge-dark);
     float: left;
     cursor: pointer;
     padding: 14px 16px;
 }
 
+/* section headings styled like the "> an inclusivity-first hackathon|"
+   terminal line from the original banner artwork */
 .heading {
-    /* frosted background */
-    background: rgba(255, 255, 255, 0.3);
-    backdrop-filter: blur(50px) saturate(150%);
-    -webkit-backdrop-filter: blur(50px) saturate(150%);
-
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-
-    border-radius: 8px;
-    padding: 40px;
-    margin-bottom: 40px;
-    margin-top: 20px;
+    margin: 0 0 40px;
     text-align: center;
-    box-sizing: border-box;
 }
 
-.heading h1 {
+.heading h1,
+.heading h2 {
     /* set a min and max size for the header text*/
-    font-size: clamp(3.2rem, 8vw, 6rem);
+    font-size: clamp(2rem, 7vw, 5rem);
     line-height: 1.2;
     margin: 0;
-    text-shadow: 4px 4px 2px rgba(255, 255, 255, 0.5);
 }
 
-.heading h1 span {
-    /* add outline */
-    color: transparent;
-    -webkit-text-stroke: 2px var(--swics-dark-accent);
+.heading h1::before,
+.heading h2::before {
+    /* non-breaking space keeps the prompt on the same line as the text */
+    content: ">\00a0";
+    color: var(--bridge-beam);
+}
+
+.heading h1::after,
+.heading h2::after {
+    content: "";
+    display: inline-block;
+    width: 0.08em;
+    height: 0.9em;
+    margin-left: 0.15em;
+    vertical-align: -0.1em;
+    background: var(--bridge-beam);
+    animation: cursor-blink 1.1s steps(1) infinite;
+}
+
+@keyframes cursor-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .heading h1::after,
+    .heading h2::after {
+        animation: none;
+    }
 }
 
 .hackday-banner {
@@ -248,25 +241,25 @@ main {
     margin: 20px auto;
     width: 95%;
     max-width: 1200px;
-    opacity: 0.9;
 }
 
 .banner-label {
-    font-family: "display-font", sans-serif;
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 800;
     font-size: clamp(1.5rem, 2.5vw, 2rem);
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: black;
+    color: var(--bridge-light);
     white-space: nowrap;
 }
 
+/* light pill so the full-colour MLH & Gemini logos stay legible */
 .hackday-logos {
     display: flex;
     align-items: center;
-    background: rgba(255, 255, 255, 0.1);
-    padding: 8px 16px;
+    background: #fff;
+    padding: 10px 20px;
     border-radius: 50px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
     flex-shrink: 0;
 }
 
@@ -278,28 +271,278 @@ main {
 .hackday-logos span {
     margin: 0 12px;
     font-size: 1.2rem;
-    color: var(--off-black);
+    color: var(--bridge-dark);
+}
+
+/* hero: bridge banner with title, date/location & countdown overlaid */
+.hero {
+    /* colours sampled from the bridge banner artwork */
+    --banner-bg: #3e2061;
+    --banner-text: #cac7e4;
+
+    margin-top: var(--nav-height);
+    min-height: max(560px, calc(100svh - var(--nav-height)));
+    padding: clamp(32px, 7vh, 80px) 20px clamp(20px, 4vh, 44px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+
+    /* anchor to the bottom so the bridge & deck always stay in view */
+    background: var(--banner-bg) url(images/banner-bridge.png) center bottom / cover no-repeat;
+    color: var(--banner-text);
+    position: relative;
+    overflow: hidden;
+}
+
+/* fade the bottom of the artwork into the page background */
+.hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 18%;
+    background: linear-gradient(to bottom, rgba(62, 32, 97, 0), var(--bridge-dark));
+    pointer-events: none;
+}
+
+.hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* circuit traces from the banner, pinned to the top corners so they always show in full */
+.hero > .hero-circuit {
+    position: absolute;
+    top: 0;
+    z-index: 0;
+    width: clamp(170px, 30vw, 480px);
+    height: auto;
+    color: var(--swics-blue-accent);
+    pointer-events: none;
+}
+
+.hero-circuit-left {
+    left: 0;
+}
+
+/* smaller, and pushed partly off the edge so its traces run off the page
+   (like the original banner) and stay clear of the end of the title */
+.hero > .hero-circuit-right {
+    right: 0;
+    width: clamp(160px, 24vw, 420px);
+    transform: translateX(30%);
+}
+
+.circuit-traces {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 22;
+}
+
+/* a little signal that runs along one trace now and then */
+.circuit-pulse {
+    fill: none;
+    stroke: var(--bridge-light);
+    stroke-width: 10;
+    stroke-linecap: round;
+    stroke-dasharray: 6 200;
+    stroke-dashoffset: 6;
+    opacity: 0.75;
+    animation: circuit-pulse 7s ease-in-out infinite;
+}
+
+.hero-circuit-right .circuit-pulse {
+    animation-delay: 3.5s;
+}
+
+@keyframes circuit-pulse {
+    0% { stroke-dashoffset: 6; }
+    45%, 100% { stroke-dashoffset: -100; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .circuit-pulse {
+        display: none;
+    }
+}
+
+/* ---- the interactive W ----
+   the W is drawn here (not in the banner image) so its pieces can fall apart & be rebuilt.
+   the svg covers the hero exactly like the background, so the W sits in the bridge */
+.hero > .hero-w {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.w-piece {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.w-strut {
+    stroke: var(--bridge-light);
+    stroke-width: 32;
+    stroke-linecap: round;
+}
+
+.w-node {
+    fill: var(--bridge-light);
+}
+
+/* invisible click area over the W, only switched on once script.js has set things up */
+.w-hit {
+    fill: transparent;
+}
+
+.hero-w.is-interactive .w-hit {
+    pointer-events: all;
+    cursor: pointer;
+}
+
+/* "> click to build_" prompt, shown while the W is in pieces */
+.w-prompt {
+    visibility: hidden;
+    opacity: 0;
+    cursor: pointer;
+    outline: none;
+    transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+}
+
+.hero-w.is-broken .w-prompt {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: all;
+    transition: opacity 0.4s ease;
+    animation: w-prompt-bob 2.6s ease-in-out infinite;
+}
+
+.w-prompt rect {
+    fill: rgba(55, 31, 81, 0.9);
+    stroke: var(--bridge-light);
+    stroke-width: 4;
+    transition: fill 0.25s ease, stroke 0.25s ease;
+}
+
+.w-prompt text {
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 800;
+    font-size: 52px;
+    fill: var(--bridge-light);
+    text-anchor: middle;
+    dominant-baseline: central;
+}
+
+.w-prompt-caret {
+    fill: var(--bridge-beam);
+}
+
+.w-prompt-cursor {
+    animation: cursor-blink 1s steps(1) infinite;
+}
+
+.w-prompt:hover rect,
+.w-prompt:focus-visible rect {
+    fill: var(--bridge-beam);
+    stroke: #fff;
+}
+
+.w-prompt:focus-visible rect {
+    stroke-width: 8;
+}
+
+.w-prompt:hover text,
+.w-prompt:focus-visible text,
+.w-prompt:hover .w-prompt-caret,
+.w-prompt:focus-visible .w-prompt-caret {
+    fill: #fff;
+}
+
+@keyframes w-prompt-bob {
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-w.is-broken .w-prompt,
+    .w-prompt-cursor {
+        animation: none;
+    }
+}
+
+.hero-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.hero-title {
+    font-size: clamp(2.8rem, 8vw, 6.5rem);
+    line-height: 1.1;
+    margin: 0;
+    color: var(--banner-text);
+}
+
+.hero-details {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.hero-detail {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: 50px;
+    border: 1px solid rgba(202, 199, 228, 0.3);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--banner-text);
+    font-size: clamp(0.9rem, 1.6vw, 1.1rem);
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+a.hero-detail:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.hero-detail svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .countdown {
     display: grid;
-    /* enforce 2 columns on mobile & 4 on desktop */
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-    margin: 40px auto;
-    width: 90%;
-    max-width: 1000px;
-    box-sizing: border-box;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(8px, 2vw, 16px);
+    width: 100%;
+    max-width: 760px;
 }
 
 .countdown-num {
-    background: rgba(255, 255, 255, 0.3);
-    backdrop-filter: blur(10px) saturate(150%);
-    -webkit-backdrop-filter: blur(10px) saturate(150%);
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(202, 199, 228, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
     border-radius: 12px;
-    padding: 20px 10px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    padding: clamp(12px, 2vw, 20px) 4px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -309,50 +552,56 @@ main {
 .countdown-num span {
     display: block;
     font-family: "display-font", sans-serif;
-    font-size: clamp(1.5rem, 6vw, 4rem);
-    color: var(--swics-dark-accent);
+    font-size: clamp(1.6rem, 6vw, 3.5rem);
+    color: var(--banner-bg);
     line-height: 1;
 }
 
 .countdown-num p {
-    font-size: clamp(0.8rem, 2vw, 1rem);
-    margin: 0;
+    font-size: clamp(0.7rem, 1.8vw, 0.95rem);
+    margin: 6px 0 0;
     text-transform: uppercase;
+    letter-spacing: 1px;
     color: var(--swics-medium-accent);
 }
 
 
 .cta-container {
-    margin: 20px auto;
+    margin: 36px auto 0;
     text-align: center;
 }
 
+/* main call-to-action: bridge-beam purple, matching "Register Interest" */
 .reg-button {
+    cursor: pointer;
     display: inline-flex;
     align-items: center;
     gap: 12px;
     padding: 18px 36px;
-    background: linear-gradient(135deg, var(--swics-blue-accent), var(--swics-bright-accent));
-    color: white;
+    background: var(--bridge-beam);
+    color: #fff;
     text-decoration: none;
     font-family: "display-font", sans-serif;
     font-size: 1.2rem;
     text-transform: uppercase;
     letter-spacing: 1px;
     border-radius: 50px;
-    box-shadow: 0 10px 20px rgba(63, 55, 169, 0.3);
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    border: 2px solid rgba(255, 255, 255, 0.2);
+    border: 2px solid var(--bridge-beam);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 }
 
-.reg-button:hover {
-    transform: scale(1.05) translateY(-5px);
-    box-shadow: 0 15px 30px rgba(175, 108, 238, 0.4);
-    filter: brightness(1.1);
+.reg-button:hover,
+.reg-button:focus-visible {
+    background: var(--bridge-light);
+    border-color: var(--bridge-light);
+    color: var(--bridge-dark);
+    transform: translateY(-3px);
+    outline: none;
 }
 
 .reg-button:active {
-    transform: scale(0.98);
+    transform: translateY(0);
 }
 
 .btn-icon {
@@ -361,124 +610,428 @@ main {
 }
 
 .reg-button:hover .btn-icon {
-    transform: translateX(10px);
+    transform: translateX(6px);
 }
 
 .reg-note {
     margin-top: 15px;
     font-size: 1rem;
-    color: var(--swics-medium-accent);
+    color: var(--bridge-light);
     font-style: italic;
     opacity: 0.8;
 }
 
 .subheading {
-    font-size: clamp(2.25rem, 5vw, 3rem);
+    font-size: clamp(2rem, 5vw, 3rem);
     line-height: 1.1;
-    text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.5);
 }
 
 .intro {
-    margin: 45px 20px;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+    line-height: 1.6;
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
 }
 
 .link {
-    text-decoration: none;
     font-weight: bolder;
-    color: var(--swics-dark-accent);
-    text-shadow: 1px 1px 1px var(--swics-bright-accent);
+    color: #fff;
+    text-decoration: underline;
+    text-decoration-color: var(--bridge-beam);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    transition: color 0.25s ease, text-decoration-color 0.25s ease;
 }
 
 .link:hover {
-    opacity: 60%;
-    transition: 0.4s;
+    color: var(--bridge-light);
+    text-decoration-color: var(--bridge-light);
 }
 
-.link:active {
-    color: var(--swics-bright-accent);
-    text-shadow: 1px 1px 2px var(--swics-dark-accent);
+.map {
+    display: block;
+    margin: 16px auto 0;
+    border: 2px solid var(--card-border);
+    border-radius: 16px;
 }
 
 .email-us {
-    margin: 15px 20px;
+    margin: 15px 20px 24px;
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
 }
 
-.sponsor-button {
-    display: inline-block;
+/* sponsors & partners: two simple rows of logo cards */
+.logo-group {
+    margin-top: 48px;
+}
+
+/* "Sponsored by" / "Partnering with..." in the terminal-prompt style */
+.logo-label {
+    margin: 0 0 20px;
+    font-size: clamp(1.2rem, 2.6vw, 1.7rem);
+}
+
+.logo-label::before {
+    content: ">\00a0";
+    color: var(--bridge-beam);
+}
+
+.logo-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* white cards so every logo's own colours stay legible */
+.logo-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 1 260px;
+    height: 140px;
+    padding: 24px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
     text-decoration: none;
-    transition: all 0.3s ease;
-    cursor: pointer;
+    transition: transform 0.25s ease;
 }
 
-.sponsor-button:hover .subheading {
-    color: var(--swics-bright-accent);
-    animation: jump 0.3s ease infinite alternate;
+.logo-card img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
 }
 
-.partners-logos {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  /* smaller gap for rows, larger for columns*/
-  gap: 2rem 4rem;        
-  max-width: 1200px;
-  margin: 2rem auto;
-  padding: 0 20px;
+.logo-card:hover,
+.logo-card:focus-visible {
+    transform: translateY(-4px);
 }
 
-.partners-logos a {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  flex: 0 1 250px;       
-  height: 120px;
+.logo-card:focus-visible {
+    outline: 3px solid var(--bridge-light);
+    outline-offset: 4px;
 }
 
-.partner-logo {
-  max-height: 80px;
-  max-width: 90%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  transition: transform 0.2s ease;
-}
-#fintech-logo {
-    /* make slightly larger for square logo*/
-   max-height: 120px !important; 
+/* partners get slightly smaller cards than sponsors */
+.logo-grid-partners .logo-card {
+    flex-basis: 200px;
+    height: 110px;
+    padding: 20px;
 }
 
-.partner-logo:hover {
-  transform: scale(1.05);
+/* empty spot doubles as a "become a sponsor" link */
+.logo-card-empty {
+    background: rgba(202, 199, 228, 0.06);
+    border: 2px dashed var(--bridge-light);
+    box-shadow: none;
+    color: var(--bridge-light);
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 800;
+    font-size: 1.1rem;
+    transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.logo-card-empty:hover,
+.logo-card-empty:focus-visible {
+    background: var(--bridge-light);
+    color: var(--bridge-dark);
+}
+
+/* placeholder until the sponsors are announced */
+.logo-card-soon {
+    background: rgba(202, 199, 228, 0.06);
+    border: 2px dashed var(--bridge-light);
+    box-shadow: none;
+    color: var(--bridge-light);
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 800;
+    font-size: 1.1rem;
+}
+
+.logo-card-soon::after {
+    content: "_";
+    animation: cursor-blink 1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .logo-card-soon::after {
+        animation: none;
+    }
+}
+
+/* thin truss between the rows, a small nod to the bridge */
+.truss-divider {
+    max-width: 560px;
+    height: 24px;
+    margin: 56px auto 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='56' viewBox='0 0 112 56'%3E%3Cg fill='none' stroke='%237968ae' stroke-width='7'%3E%3Cpath d='M0 4H112M0 52H112'/%3E%3Cpath d='M0 4L56 52L112 4' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E") center / auto 100% repeat-x;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+}
+
+@media screen and (max-width: 600px) {
+    .logo-grid {
+        gap: 12px;
+    }
+
+    /* two sponsors per row */
+    .logo-card {
+        flex-basis: calc(50% - 6px);
+        height: 100px;
+        padding: 16px;
+    }
+
+    /* three partners per row */
+    .logo-grid-partners .logo-card {
+        flex-basis: calc(33.333% - 8px);
+        height: 76px;
+        padding: 12px;
+    }
+
+    .logo-card-empty {
+        font-size: 0.9rem;
+    }
 }
 
 hr {
     border: 0;
     height: 2px;
-    /* light accented divider */
-    background-image: linear-gradient(to right, rgba(0, 0, 0, 0), var(--swics-light-accent), rgba(0, 0, 0, 0));
+    /* beam-coloured divider */
+    background-image: linear-gradient(to right, rgba(121, 104, 174, 0), var(--bridge-beam), rgba(121, 104, 174, 0));
     margin: 60px auto;
     width: 90%;
 }
 
-section {
-    margin-bottom: 40px;
+/* full-width colour bands, alternating light lavender & darker purple */
+.band {
+    padding: 80px 20px;
+    position: relative;
+}
+
+.band-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* faint circuit traces in a top corner of every band, alternating sides */
+.band::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: clamp(140px, 24vw, 380px);
+    aspect-ratio: 800 / 340;
+    pointer-events: none;
+    -webkit-mask: var(--circuit) top / contain no-repeat;
+    mask: var(--circuit) top / contain no-repeat;
+}
+
+.band-light::before {
+    --circuit: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 340'%3E%3Cg fill='none' stroke='%23000' stroke-width='22'%3E%3Cpath d='M14 117H128L332 4'/%3E%3Cpath d='M0 188H196L318 117H666'/%3E%3Cpath d='M434 205H666'/%3E%3Ccircle cx='400' cy='205' r='23'/%3E%3Cpath d='M0 270H116'/%3E%3Ccircle cx='150' cy='270' r='23'/%3E%3C/g%3E%3C/svg%3E");
+    left: 0;
+    background: rgba(121, 104, 174, 0.3);
+}
+
+.band-dark::before {
+    --circuit: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 340'%3E%3Cg fill='none' stroke='%23000' stroke-width='22'%3E%3Cpath d='M192 75H456'/%3E%3Ccircle cx='490' cy='75' r='23'/%3E%3Cpath d='M88 152H334' stroke-linecap='round'/%3E%3Cpath d='M546 152L652 90H800' stroke-linecap='round'/%3E%3Ccircle cx='414' cy='230' r='23'/%3E%3Cpath d='M448 230H552L694 145H784'/%3E%3Ccircle cx='668' cy='270' r='23'/%3E%3Cpath d='M702 270H800'/%3E%3C/g%3E%3C/svg%3E");
+    right: 0;
+    background: var(--swics-blue-accent);
+}
+
+.band-dark {
+    background-color: var(--swics-dark-accent);
+}
+
+.band-light {
+    background-color: var(--bridge-light);
+    color: var(--bridge-dark);
+
+    /* cards & borders flip to suit the light background */
+    --card-bg: rgba(255, 255, 255, 0.45);
+    --card-bg-hover: rgba(255, 255, 255, 0.75);
+    --card-border: rgba(62, 32, 97, 0.18);
+}
+
+.band-light h1,
+.band-light h2,
+.band-light h3,
+.band-light .banner-label {
+    color: var(--bridge-dark);
+}
+
+.band-light .link {
+    color: var(--bridge-dark);
+}
+
+.band-light .link:hover {
+    color: var(--bridge-beam);
+    text-decoration-color: var(--bridge-dark);
+}
+
+/* lavender-on-lavender hover would vanish, so go dark instead */
+.band-light .reg-button:hover,
+.band-light .reg-button:focus-visible {
+    background: var(--bridge-dark);
+    border-color: var(--bridge-dark);
+    color: var(--bridge-light);
+}
+
+.band-light hr {
+    background-image: linear-gradient(to right, rgba(62, 32, 97, 0), var(--bridge-beam), rgba(62, 32, 97, 0));
+}
+
+.about-text {
     margin-top: 60px;
-
 }
 
-.roadmap-container {
-    padding: 40px;
-    border-radius: 200px;
-    background: rgba(255, 255, 255, 0.3);
-    backdrop-filter: blur(50px) saturate(150%);
-    -webkit-backdrop-filter: blur(50px) saturate(150%);
-    border: 2px solid rgba(255, 255, 255, 0.3);
+/* schedule: the day in three parts, side by side (stacked on phones) */
+.day-plan {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: left;
 }
 
-.roadmap-item {
-    margin: 18px 0;
+/* the arch spans all three cards and rests on the outer cards' top corners.
+   node positions follow the curve: x at each card's centre, y where the arch is */
+.day-arch {
+    position: relative;
+    grid-column: 1 / -1;
+    height: 130px;
+    margin-bottom: -20px;
+}
+
+.day-arch svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.day-arch path {
+    fill: none;
+    stroke: var(--bridge-beam);
+    stroke-width: 6;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+}
+
+/* a node on the arch above each card, with a hanger down to the card */
+.day-node {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--bridge-dark);
+    box-shadow: 0 0 0 5px var(--bridge-light);
+    transform: translate(-50%, -50%);
+}
+
+.day-node::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    width: 3px;
+    height: var(--hanger);
+    background: var(--bridge-beam);
+    transform: translateX(-50%);
+}
+
+.day-node-morning {
+    left: 16%;
+    top: 46.5%;
+    --hanger: calc(130px * 0.535 - 12px);
+}
+
+/* the midday node is the sun at its highest, so it's a little bigger */
+.day-node-midday {
+    left: 50%;
+    top: 3.8%;
+    width: 32px;
+    height: 32px;
+    --hanger: calc(130px * 0.962 - 16px);
+}
+
+.day-node-evening {
+    left: 84%;
+    top: 46.5%;
+    --hanger: calc(130px * 0.535 - 12px);
+}
+
+.day-part {
+    position: relative;
+    padding: 28px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+}
+
+/* time tag sits above the heading, so all three cards line up */
+.day-part-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--card-border);
+}
+
+.day-part h3 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.day-time {
+    order: -1;
+    padding: 4px 12px;
+    border-radius: 50px;
+    background: var(--bridge-beam);
+    color: #fff;
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 800;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.day-part ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* small dots like the nodes on the bridge W */
+.day-part li {
+    position: relative;
+    padding-left: 22px;
+    font-size: 1.1rem;
+}
+
+.day-part li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.5em;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--bridge-beam);
+}
+
+.day-plan-note {
+    margin-top: 28px;
+    font-size: 1rem;
+    font-style: italic;
+    opacity: 0.8;
 }
 
 .faq-container {
@@ -489,22 +1042,23 @@ section {
 }
 
 .faq-item {
-    background: rgba(255, 255, 255, 0.3);
-    backdrop-filter: blur(10px) saturate(150%);
-    -webkit-backdrop-filter: blur(10px) saturate(150%);
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    /* light lavender cards with dark text, so they pop off the dark band */
+    background: var(--bridge-light);
+    /* beam-coloured outline, like the window frames in the photo bridge */
+    border: 3px solid var(--bridge-beam);
+    box-shadow: 0 6px 16px rgba(20, 8, 36, 0.35);
     border-radius: 12px;
-    margin-bottom: 15px;
+    margin-bottom: 12px;
     overflow: hidden;
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-
 .faq-item summary {
-    padding: 20px 50px 20px 20px;
-    font-family: "display-font", sans-serif;
-    font-size: 1.2rem;
-    color: var(--swics-dark-accent);
+    padding: 20px 60px 20px 20px;
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--bridge-dark);
     cursor: pointer;
     /* remove default arrow */
     list-style: none;
@@ -513,56 +1067,96 @@ section {
     display: block;
 }
 
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
 /* custom arrow indicator */
 .faq-item summary::after {
     content: '+';
     position: absolute;
-    right: 20px;
-    font-size: 1.5rem;
+    right: 16px;
+    top: 50%;
+    margin-top: -15px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--bridge-beam);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: #fff;
     transition: transform 0.3s ease;
 }
 
 /* rotate arrow when open */
 .faq-item[open] summary::after {
     transform: rotate(45deg);
-    color: var(--swics-bright-accent);
+}
+
+/* open or hovered: the outline brightens to white with a soft beam glow */
+.faq-item[open] {
+    border-color: #fff;
+    box-shadow: 0 0 0 4px rgba(121, 104, 174, 0.45), 0 6px 16px rgba(20, 8, 36, 0.35);
 }
 
 .faq-content {
     padding: 0 20px 20px 20px;
-    color: var(--off-black);
+    color: var(--bridge-dark);
     line-height: 1.6;
 }
 
 .faq-content p {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     text-align: left;
+    opacity: 0.9;
 }
 
 .faq-item:hover {
-    background: rgba(255, 255, 255, 0.5);
-    border-color: var(--swics-light-accent);
+    background: #dddbef;
+    border-color: #fff;
+    box-shadow: 0 0 0 4px rgba(121, 104, 174, 0.45), 0 6px 16px rgba(20, 8, 36, 0.35);
 }
 
-.contact-list li {
-    margin-top: 10px;
+.faq-content .map {
+    border-color: rgba(62, 32, 97, 0.25);
+}
+
+/* links inside the light cards need to be dark, not the band's white */
+.faq-content .link {
+    color: var(--bridge-dark);
+}
+
+.faq-content .link:hover {
+    color: var(--bridge-beam);
+    text-decoration-color: var(--bridge-dark);
 }
 
 .contact-grid {
-    margin-top: 60px;
     max-width: 1200px;
     margin: 2rem auto;
     padding: 0 1.5rem;
-    gap: 1.5rem;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     width: 100%;
     display: flex;
-    flex-direction: column;
     justify-content: center;
-    align-items: center;
-    min-height: calc(15vh - 10px);
 }
 
+.contact-card {
+    width: 100%;
+    max-width: 640px;
+    padding: 32px;
+    /* styled like the FAQ cards; a touch lighter than the lavender band so it lifts off */
+    background: #dddbef;
+    border: 3px solid var(--bridge-beam);
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(62, 32, 97, 0.22);
+}
+
+.contact-card h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+}
 
 .contact-list {
     list-style: none;
@@ -570,14 +1164,12 @@ section {
     margin: 0;
 }
 
-@keyframes jump {
-    0% {
-        transform: translateY(0);
-    }
+.contact-list li {
+    margin-top: 12px;
+}
 
-    100% {
-        transform: translateY(-12px);
-    }
+.contact-list p {
+    font-size: clamp(1rem, 2vw, 1.2rem);
 }
 
 .floating-logo {
@@ -588,25 +1180,20 @@ section {
     height: 80px;
     border-radius: 50%;
     overflow: hidden;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     z-index: 999;
-
-    /* use same frosted effect as title section */
-    background: rgba(255, 255, 255, 0.3);
-    backdrop-filter: blur(50px) saturate(150%);
-    -webkit-backdrop-filter: blur(50px) saturate(150%);
-    border: 2px solid rgba(255, 255, 255, 0.3);
-
+    background: var(--bridge-light);
+    border: 2px solid var(--bridge-beam);
 }
 
 .floating-logo:hover {
     transform: scale(1.1);
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
 }
 
 .floating-logo img {
@@ -615,15 +1202,75 @@ section {
     mix-blend-mode: multiply;
 }
 
+/* footer sits on the darker purple used for the hills in the artwork */
 footer {
     padding: 40px 20px;
     font-weight: bold;
-    color: var(--off-black);
-    opacity: 0.9;
-    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    color: var(--bridge-light);
+    background: var(--swics-dark-accent);
+    border-top: 1px solid var(--card-border);
     width: 100%;
     position: relative;
     z-index: 10;
+}
+
+footer small {
+    opacity: 0.85;
+}
+
+.sign-off {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 800;
+    font-size: 1rem;
+}
+
+/* little circuit traces either side of the sign-off */
+.sign-off::before,
+.sign-off::after {
+    content: "";
+    width: clamp(40px, 12vw, 110px);
+    aspect-ratio: 120 / 24;
+    background: var(--bridge-beam);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='3'%3E%3Ccircle cx='7' cy='16' r='4'/%3E%3Cpath d='M11 16H62L74 6H120'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='3'%3E%3Ccircle cx='7' cy='16' r='4'/%3E%3Cpath d='M11 16H62L74 6H120'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.sign-off::after {
+    transform: scaleX(-1);
+}
+
+.heart {
+    display: inline-block;
+    color: var(--accent-coral);
+    font-size: 1.2em;
+}
+
+footer a {
+    color: #fff;
+    text-decoration-color: var(--bridge-beam);
+    text-underline-offset: 3px;
+}
+
+/* tablet widths: tighten the bar so all the links + button still fit on one line */
+@media screen and (min-width: 769px) and (max-width: 1040px) {
+    .nav-links {
+        gap: 2px;
+    }
+
+    .navbar a {
+        padding: 8px 11px;
+        font-size: 1rem;
+    }
+
+    .nav-cta {
+        padding: 10px 16px;
+        font-size: 0.95rem;
+    }
 }
 
 @media screen and (max-width: 768px) {
@@ -635,7 +1282,7 @@ footer {
 
     .navbar {
         position: fixed;
-        height: 60px;
+        height: var(--nav-height);
         justify-content: flex-start;
         padding: 0;
     }
@@ -645,31 +1292,40 @@ footer {
         display: flex;
         align-items: center;
         padding: 14px 16px;
-        height: 60px;
+        height: var(--nav-height);
+        font-size: 1.6rem;
     }
 
     .navbar.responsive {
-        height: 60px;
+        height: var(--nav-height);
     }
 
     .navbar.responsive .nav-links {
         display: flex;
         flex-direction: column;
         position: absolute;
-        top: 60px;
+        top: var(--nav-height);
         left: 0;
         width: 100%;
-        background-color: var(--swics-dark-accent);
+        background-color: var(--bridge-light);
         z-index: 999;
-        padding: 0;
+        padding: 8px 16px 16px;
+        gap: 4px;
         text-align: center;
         box-sizing: border-box;
         box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     }
 
     .navbar.responsive .nav-links a {
-        width: 100%;
-        padding: 15px 20px;
+        padding: 14px 20px;
+    }
+
+    /* keep the button visible on mobile, pinned to the right of the bar */
+    .nav-cta {
+        margin-left: auto;
+        margin-right: 16px;
+        padding: 10px 18px;
+        font-size: 0.95rem;
     }
 
     .calendar-bar {
@@ -716,10 +1372,6 @@ footer {
 
 /* specific layout for non-phone screens */
 @media screen and (min-width: 600px) {
-    .countdown {
-        grid-template-columns: repeat(4, 1fr);
-    }
-
     .hackday-banner {
         flex-direction: row;
         gap: 15px;
@@ -737,4 +1389,185 @@ footer {
 
 
 
+}
+/* stack the parts of the day on phones & small tablets */
+@media screen and (max-width: 800px) {
+    .day-plan {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+    }
+
+    /* the arch only makes sense with the cards side by side */
+    .day-arch {
+        display: none;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .contact-card {
+        padding: 24px 16px;
+    }
+}
+
+/* photos from last year's hackathon: app-style windows standing on a bridge
+   deck that scrolls sideways with them */
+/* the photo bridge sits in its own mid-purple band, between the intro and sponsors */
+.band-mid {
+    background-color: var(--swics-blue-accent);
+}
+
+.band-mid::before {
+    --circuit: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 340'%3E%3Cg fill='none' stroke='%23000' stroke-width='22'%3E%3Cpath d='M14 117H128L332 4'/%3E%3Cpath d='M0 188H196L318 117H666'/%3E%3Cpath d='M434 205H666'/%3E%3Ccircle cx='400' cy='205' r='23'/%3E%3Cpath d='M0 270H116'/%3E%3Ccircle cx='150' cy='270' r='23'/%3E%3C/g%3E%3C/svg%3E");
+    left: 0;
+    background: rgba(202, 199, 228, 0.12);
+}
+
+.band-mid .window {
+    box-shadow: 0 14px 32px rgba(31, 14, 51, 0.45);
+}
+
+.bridge-gallery {
+    margin-top: 32px;
+}
+
+.bridge-track {
+    --window-width: min(320px, 72vw);
+    --deck-height: 56px;
+
+    display: flex;
+    gap: 64px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    /* side padding keeps the first & last windows clear of the edge fade */
+    padding: 12px 6% var(--deck-height);
+    scroll-padding-inline: 6%;
+    scrollbar-width: none;
+
+    /* the truss deck: two rails with zig-zag bracing, like the banner bridge.
+       "local" makes it scroll along with the windows */
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='56' viewBox='0 0 112 56'%3E%3Cg fill='none' stroke='%237968ae' stroke-width='7'%3E%3Cpath d='M0 4H112M0 52H112'/%3E%3Cpath d='M0 4L56 52L112 4' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E") left bottom / auto var(--deck-height) repeat-x;
+    background-attachment: local;
+
+    /* fade the bridge out at both edges */
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.bridge-track::-webkit-scrollbar {
+    display: none;
+}
+
+.bridge-span {
+    flex: 0 0 var(--window-width);
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+}
+
+/* two pillars holding each window up off the deck */
+.bridge-posts {
+    height: 44px;
+    margin: 0 22%;
+    border-left: 10px solid var(--bridge-beam);
+    border-right: 10px solid var(--bridge-beam);
+}
+
+.window {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 3px solid var(--bridge-beam);
+    background: #fff;
+    box-shadow: 0 12px 28px rgba(62, 32, 97, 0.22);
+    transition: transform 0.3s ease;
+}
+
+.window:hover {
+    transform: translateY(-6px);
+}
+
+.window-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 14px;
+    background: var(--bridge-beam);
+    color: #fff;
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 800;
+    font-size: 0.95rem;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.window-dots {
+    display: inline-flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.window-dots i {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #ebe9f5;
+}
+
+.window-body {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+/* empty window shown until a real photo is added */
+.window-placeholder {
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237968ae' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z'/%3E%3Ccircle cx='12' cy='13.5' r='3.5'/%3E%3C/svg%3E") center / 48px no-repeat;
+}
+
+.bridge-controls {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.bridge-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 2px solid var(--bridge-beam);
+    background: var(--bridge-beam);
+    color: #fff;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+}
+
+.bridge-btn:hover:not(:disabled),
+.bridge-btn:focus-visible {
+    background: var(--bridge-dark);
+    border-color: var(--bridge-dark);
+    outline: none;
+}
+
+.bridge-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bridge-track {
+        scroll-behavior: auto;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .bridge-track {
+        gap: 36px;
+    }
 }
