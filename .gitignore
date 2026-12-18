@@ -1,3 +1,6 @@
 # macOS folder metadata
 .DS_Store
 .idea/
+
+# full-size photo originals: large, and they contain GPS location data. the site uses images/photos/photo_*.jpg
+images/photos/originals/
