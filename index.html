@@ -5,6 +5,22 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Hack With SWiCS</title>
+	<meta name="description" content="A free, beginner-friendly, inclusivity-focused hackathon run by Sheffield Women in Computer Science. Saturday 27th February 2027 at The Diamond, University of Sheffield.">
+	<link rel="canonical" href="https://hackwithswics.com/">
+
+	<!-- link previews (Instagram, Discord, WhatsApp, LinkedIn, etc.) -->
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Hack With SWiCS">
+	<meta property="og:title" content="Hack With SWiCS 2027">
+	<meta property="og:description" content="A free, beginner-friendly, inclusivity-focused hackathon run by Sheffield Women in Computer Science. Saturday 27th February 2027 at The Diamond, University of Sheffield.">
+	<meta property="og:url" content="https://hackwithswics.com/">
+	<meta property="og:image" content="https://hackwithswics.com/images/og-image.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Hack With SWiCS: a purple truss bridge with a W built into it">
+	<meta property="og:locale" content="en_GB">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="theme-color" content="#3e2061">
 	<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
 	<link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
 	<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -19,10 +35,10 @@
 
 	<nav class="navbar" id="navbar">
 		<!-- hamburger menu icon for mobile view -->
-		<div class="menu-icon" onclick="toggleMenu()">&#9776;</div>
+		<button type="button" class="menu-icon" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">&#9776;</button>
 
 		<!-- navigation links -->
-		<div class="nav-links">
+		<div class="nav-links" id="nav-links">
 			<a href="#home" class="active">Home</a>
 			<a href="#photos">Photos</a>
 			<a href="#sponsors">Sponsors</a>
@@ -111,7 +127,7 @@
 
 			<div class="hackday-logos">
 				<img
-					src="https://static.mlh.io/brand-assets/logo/official/mlh-logo-color.png?_gl=1*1vpb1sj*_ga*MTQwNjQwODAzNi4xNzY0Nzg3MzA2*_ga_E5KT6TC4TK*czE3Njk3OTg1NzQkbzQ0JGcwJHQxNzY5Nzk4NTc0JGo2MCRsMCRoMA.."
+					src="https://static.mlh.io/brand-assets/logo/official/mlh-logo-color.png"
 					alt="MLH" class="brand-logo mlh-logo">
 				<span>×</span>
 				<img src="images/logo-gemini.png" alt="Gemini" class="brand-logo gemini-logo">
@@ -137,15 +153,15 @@
 				The Sheffield Women in Computer Science Society (SWiCS) is excited to announce the return of our very own single-day inclusivity-focused hackathon, Hack With SWiCS!
 			</p>
 			<p class="intro">
-				Over 7 hours of dedicated hacking, you will have the opportunity to create AI powered solutions and move from ideation to creation within a supportive environment of fellow students.
+				Over 7 hours of dedicated hacking, you will have the opportunity to create AI-powered solutions and move from ideation to creation within a supportive environment of fellow students.
 			</p>
 			<p class="intro">
 				We welcome beginners, first-time hackers, and students from all backgrounds, especially those from underrepresented groups in STEM :)
 			</p>
 			<p class="intro">
 				We'll be located in the University of Sheffield's iconic Diamond building, only 15 minutes away from
-				the <a class="link" href="https://maps.app.goo.gl/hMScs6vH6VJ5tgT87">coach</a>
-				and <a class="link" href="https://maps.app.goo.gl/saibKCZWvjtCqDoA6">train</a>
+				the <a class="link" href="https://maps.app.goo.gl/hMScs6vH6VJ5tgT87" target="_blank" rel="noreferrer">coach</a>
+				and <a class="link" href="https://maps.app.goo.gl/saibKCZWvjtCqDoA6" target="_blank" rel="noreferrer">train</a>
 				stations via public transport.
 			</p>
 
@@ -221,7 +237,7 @@
 			<div class="heading">
 				<h1>Sponsors</h1>
 			</div>
-			<p class="intro">A huge thank you to the organisations and societies who believe in what we're building. Huge thanks to them for making Hack With SWiCS 2027 possible!</p>
+			<p class="intro">Hack With SWiCS isn't only powered by us: it's also powered by the companies and organisations who share our commitment to inclusivity. A huge thank you to all of them for making Hack With SWiCS 2027 possible!</p>
 			
 			<p class="email-us">Interested in supporting our hackathon? <a class="link" href="mailto:womenincs@sheffield.ac.uk?subject=Hack%20With%20SWiCS%20%2727%20Sponsorship%3A%20%5BYour%20Organisation%5D">Email us</a> about sponsoring!</p>
 
@@ -239,7 +255,7 @@
 			<div class="logo-group" role="group" aria-labelledby="partners-label">
 				<h3 class="logo-label" id="partners-label">Partnering with...</h3>
 				<div class="logo-grid logo-grid-partners">
-					<a class="logo-card" href="https://mlh.io" target="_blank" rel="noreferrer" aria-label="MLH (opens in a new tab)"><img src="https://static.mlh.io/brand-assets/logo/official/mlh-logo-color.png?_gl=1*1vpb1sj*_ga*MTQwNjQwODAzNi4xNzY0Nzg3MzA2*_ga_E5KT6TC4TK*czE3Njk3OTg1NzQkbzQ0JGcwJHQxNzY5Nzk4NTc0JGo2MCRsMCRoMA.." alt=""></a>
+					<a class="logo-card" href="https://mlh.io" target="_blank" rel="noreferrer" aria-label="MLH (opens in a new tab)"><img src="https://static.mlh.io/brand-assets/logo/official/mlh-logo-color.png" alt=""></a>
 					<a class="logo-card" href="https://gemini.google.com" target="_blank" rel="noreferrer" aria-label="Gemini (opens in a new tab)"><img src="images/logo-gemini.png" alt=""></a>
 					<a class="logo-card" href="https://hackathons.org.uk" target="_blank" rel="noreferrer" aria-label="Hackathons UK (opens in a new tab)"><img src="https://cdn.hackathons.org.uk/logo/Black.png" alt=""></a>
 				</div>
@@ -319,8 +335,8 @@
 				<details class="faq-item">
 					<summary>Who can participate?</summary>
 					<div class="faq-content">
-						<p>Anyone over the age of 18 and currently enrolled in University is welcome! 
-							Whether you're a first-time hacker or have experience, HackWithSWiCS is a space for everyone.</p>
+						<p>Anyone over the age of 18 and currently enrolled at a university is welcome!
+							Whether you're a first-time hacker or have experience, Hack With SWiCS is a space for everyone.</p>
 					</div>
 				</details>
 				<details class="faq-item">
@@ -339,48 +355,47 @@
 					<summary>What is the team size limit?</summary>
 					<div class="faq-content">
 						<p>Teams can be made up of up to 4 people.
-							 Don't worry if you don't have a team yet, we'll have a fun team building session before hacking starts.</p>
+							 Don't worry if you don't have a team yet: we'll have a fun team-building session before hacking starts.</p>
 					</div>
 				</details>
 				<details class="faq-item">
 					<summary>Do I have to stay overnight?</summary>
 					<div class="faq-content">
-						<p>No! Hack With SWiCS is a day long event with an aim of being as accessible as possible for our atendees, this means no overnight hacking! The event will run from 9am to 9pm.</p>
+						<p>No! Hack With SWiCS is a day-long event that aims to be as accessible as possible for our attendees. This means no overnight hacking! The event will run from 9am to 9pm.</p>
 					</div>
 				</details>
 				<details class="faq-item">
 					<summary>What if I have accessibility requirements?</summary>
 					<div class="faq-content">
 						<p>If you have any accessibility requirements,
-							 please let us know via our email when you register, we will do our best to accommodate to your needs :)</p>
+							 please let us know by email when you register and we will do our best to accommodate your needs :)</p>
 					</div>
 				</details>
 				<details class="faq-item">
 					<summary>Will there be food?</summary>
 					<div class="faq-content">
 						<p>Yes! We will be serving lunch and dinner to all hackers for free.
-							 If you have any dietary requirements or allergies please let us know when you register.</p>
+							 If you have any dietary requirements or allergies, please let us know when you register.</p>
 					</div>
 				</details>
 				<details class="faq-item">
 					<summary>How much does it cost to attend?</summary>
 					<div class="faq-content">
-						<p>Thanks to our sponsors and partners, Hack With SWiCS is completely free to attend. This means that
-							food for lunch and dinner is included in the ticket.
-						</p>
+						<p>Thanks to our sponsors and partners, Hack With SWiCS is completely free to attend.
+							Lunch and dinner are included too!</p>
 					</div>
 				</details>
 				<details class="faq-item">
-					<summary>Will the travel to Sheffield be reimbursed?</summary>
+					<summary>Will travel to Sheffield be reimbursed?</summary>
 					<div class="faq-content">
-						<p>SWiCS is currently unable to provide travel reimbursement however, Sheffield is well-connected by coach
+						<p>SWiCS is currently unable to provide travel reimbursement. However, Sheffield is well-connected by coach
 							and train, so feel free to reach out to us for suggestions about cheaper travel routes.</p>
 					</div>
 				</details>
 				<details class="faq-item">
 					<summary>What should I bring?</summary>
 					<div class="faq-content">
-						<p>A laptop, a charger, a water bottle and most importantly yourself! </p>
+						<p>A laptop, a charger, a water bottle and, most importantly, yourself!</p>
 					</div>
 				</details>
 				<details class="faq-item">
@@ -437,18 +452,18 @@
 
 	</main>
 
-	<a href="https://linktr.ee/swics" class="floating-logo">
-		<img alt="Swics Logo" src="images/logo-swics.png" class="logo">
+	<a href="https://linktr.ee/swics" class="floating-logo" target="_blank" rel="noreferrer">
+		<img alt="SWiCS logo" src="images/logo-swics.png" class="logo">
 	</a>
 
 	<footer>
 		<small>
-			Hack With SWiCS follows the <a href="https://github.com/MLH/mlh-policies/blob/main/code-of-conduct.md">MLH Code of
+			Hack With SWiCS follows the <a href="https://github.com/MLH/mlh-policies/blob/main/code-of-conduct.md" target="_blank" rel="noreferrer">MLH Code of
 				Conduct</a>.
 		</small>
 		<br>
 		<small>
-			&copy; 2026 Sheffield Women In Computer Science Society
+			&copy; 2026 Sheffield Women in Computer Science Society
 		</small>
 		<p class="sign-off"><span>Made with <span class="heart" role="img" aria-label="love">&hearts;</span> by SWiCS</span></p>
 	</footer>

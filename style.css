@@ -177,12 +177,20 @@ main {
 
 .navbar .menu-icon {
     display: none;
-    padding: 0 16px;
     height: 50px;
-    color: var(--bridge-dark);
-    float: left;
-    cursor: pointer;
     padding: 14px 16px;
+    border: none;
+    background: none;
+    font: inherit;
+    line-height: 1;
+    color: var(--bridge-dark);
+    cursor: pointer;
+}
+
+.navbar .menu-icon:focus-visible {
+    outline: 3px solid var(--bridge-beam);
+    outline-offset: -6px;
+    border-radius: 8px;
 }
 
 /* section headings styled like the "> an inclusivity-first hackathon|"

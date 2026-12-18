@@ -1,20 +1,31 @@
-console.log("Hack with SWICS loaded");
+// mobile menu: the hamburger button opens/closes the nav links
+const navbar = document.getElementById("navbar");
+const menuToggle = document.getElementById("menu-toggle");
 
-function toggleMenu() {
-    var navbar = document.getElementById("navbar");
-    navbar.classList.toggle("responsive");
-}
+const setMenuOpen = (open) => {
+    navbar.classList.toggle("responsive", open);
+    menuToggle.setAttribute("aria-expanded", open);
+    menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+};
 
-// automatically close the menu when nav link clicked
+menuToggle.addEventListener("click", () => setMenuOpen(!navbar.classList.contains("responsive")));
+
+// automatically close the menu when a nav link is clicked
 document.querySelectorAll(".nav-links a").forEach(link => {
-    link.addEventListener("click", () => {
-        document.getElementById("navbar").classList.remove("responsive");
-    });
+    link.addEventListener("click", () => setMenuOpen(false));
+});
+
+// Escape closes the menu and returns focus to the button
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && navbar.classList.contains("responsive")) {
+        setMenuOpen(false);
+        menuToggle.focus();
+    }
 });
 
 const countdown = () => {
     // set hackathon date using GMT timezone
-    const countDate = new Date("February 27, 2027 09:00:00 GMT").getTime();
+    const countDate = new Date("2027-02-27T09:00:00Z").getTime();
     const now = new Date().getTime();
     const gap = countDate - now;
 
