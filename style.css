@@ -369,6 +369,114 @@ main {
     }
 }
 
+/* ---- the interactive W ----
+   the W is drawn here (not in the banner image) so its pieces can fall apart & be rebuilt.
+   the svg covers the hero exactly like the background, so the W sits in the bridge */
+.hero > .hero-w {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.w-piece {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.w-strut {
+    stroke: var(--bridge-light);
+    stroke-width: 32;
+    stroke-linecap: round;
+}
+
+.w-node {
+    fill: var(--bridge-light);
+}
+
+/* invisible click area over the W, only switched on once script.js has set things up */
+.w-hit {
+    fill: transparent;
+}
+
+.hero-w.is-interactive .w-hit {
+    pointer-events: all;
+    cursor: pointer;
+}
+
+/* "> click to build_" prompt, shown while the W is in pieces */
+.w-prompt {
+    visibility: hidden;
+    opacity: 0;
+    cursor: pointer;
+    outline: none;
+    transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+}
+
+.hero-w.is-broken .w-prompt {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: all;
+    transition: opacity 0.4s ease;
+    animation: w-prompt-bob 2.6s ease-in-out infinite;
+}
+
+.w-prompt rect {
+    fill: rgba(55, 31, 81, 0.9);
+    stroke: var(--bridge-light);
+    stroke-width: 4;
+    transition: fill 0.25s ease, stroke 0.25s ease;
+}
+
+.w-prompt text {
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 800;
+    font-size: 52px;
+    fill: var(--bridge-light);
+    text-anchor: middle;
+    dominant-baseline: central;
+}
+
+.w-prompt-caret {
+    fill: var(--bridge-beam);
+}
+
+.w-prompt-cursor {
+    animation: cursor-blink 1s steps(1) infinite;
+}
+
+.w-prompt:hover rect,
+.w-prompt:focus-visible rect {
+    fill: var(--bridge-beam);
+    stroke: #fff;
+}
+
+.w-prompt:focus-visible rect {
+    stroke-width: 8;
+}
+
+.w-prompt:hover text,
+.w-prompt:focus-visible text,
+.w-prompt:hover .w-prompt-caret,
+.w-prompt:focus-visible .w-prompt-caret {
+    fill: #fff;
+}
+
+@keyframes w-prompt-bob {
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-w.is-broken .w-prompt,
+    .w-prompt-cursor {
+        animation: none;
+    }
+}
+
 .hero-top {
     display: flex;
     flex-direction: column;
@@ -630,6 +738,28 @@ a.hero-detail:hover {
 .logo-card-empty:focus-visible {
     background: var(--bridge-light);
     color: var(--bridge-dark);
+}
+
+/* placeholder until the sponsors are announced */
+.logo-card-soon {
+    background: rgba(202, 199, 228, 0.06);
+    border: 2px dashed var(--bridge-light);
+    box-shadow: none;
+    color: var(--bridge-light);
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 800;
+    font-size: 1.1rem;
+}
+
+.logo-card-soon::after {
+    content: "_";
+    animation: cursor-blink 1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .logo-card-soon::after {
+        animation: none;
+    }
 }
 
 /* thin truss between the rows, a small nod to the bridge */
@@ -912,8 +1042,11 @@ hr {
 }
 
 .faq-item {
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
+    /* light lavender cards with dark text, so they pop off the dark band */
+    background: var(--bridge-light);
+    /* beam-coloured outline, like the window frames in the photo bridge */
+    border: 3px solid var(--bridge-beam);
+    box-shadow: 0 6px 16px rgba(20, 8, 36, 0.35);
     border-radius: 12px;
     margin-bottom: 12px;
     overflow: hidden;
@@ -921,11 +1054,11 @@ hr {
 }
 
 .faq-item summary {
-    padding: 20px 50px 20px 20px;
+    padding: 20px 60px 20px 20px;
     font-family: "JetBrains Mono", monospace;
     font-weight: 800;
     font-size: 1.1rem;
-    color: var(--bridge-light);
+    color: var(--bridge-dark);
     cursor: pointer;
     /* remove default arrow */
     list-style: none;
@@ -942,10 +1075,19 @@ hr {
 .faq-item summary::after {
     content: '+';
     position: absolute;
-    right: 20px;
-    font-size: 1.5rem;
+    right: 16px;
+    top: 50%;
+    margin-top: -15px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--bridge-beam);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
     line-height: 1;
-    color: var(--bridge-light);
+    color: #fff;
     transition: transform 0.3s ease;
 }
 
@@ -954,13 +1096,15 @@ hr {
     transform: rotate(45deg);
 }
 
+/* open or hovered: the outline brightens to white with a soft beam glow */
 .faq-item[open] {
-    border-color: var(--bridge-beam);
+    border-color: #fff;
+    box-shadow: 0 0 0 4px rgba(121, 104, 174, 0.45), 0 6px 16px rgba(20, 8, 36, 0.35);
 }
 
 .faq-content {
     padding: 0 20px 20px 20px;
-    color: var(--bridge-light);
+    color: var(--bridge-dark);
     line-height: 1.6;
 }
 
@@ -971,8 +1115,23 @@ hr {
 }
 
 .faq-item:hover {
-    background: var(--card-bg-hover);
-    border-color: var(--bridge-beam);
+    background: #dddbef;
+    border-color: #fff;
+    box-shadow: 0 0 0 4px rgba(121, 104, 174, 0.45), 0 6px 16px rgba(20, 8, 36, 0.35);
+}
+
+.faq-content .map {
+    border-color: rgba(62, 32, 97, 0.25);
+}
+
+/* links inside the light cards need to be dark, not the band's white */
+.faq-content .link {
+    color: var(--bridge-dark);
+}
+
+.faq-content .link:hover {
+    color: var(--bridge-beam);
+    text-decoration-color: var(--bridge-dark);
 }
 
 .contact-grid {
@@ -988,9 +1147,11 @@ hr {
     width: 100%;
     max-width: 640px;
     padding: 32px;
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: 16px;
+    /* styled like the FAQ cards; a touch lighter than the lavender band so it lifts off */
+    background: #dddbef;
+    border: 3px solid var(--bridge-beam);
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(62, 32, 97, 0.22);
 }
 
 .contact-card h2 {
@@ -1250,7 +1411,7 @@ footer a {
 
 /* photos from last year's hackathon: app-style windows standing on a bridge
    deck that scrolls sideways with them */
-/* the photo bridge sits in its own mid-purple band, between the intro and partners */
+/* the photo bridge sits in its own mid-purple band, between the intro and sponsors */
 .band-mid {
     background-color: var(--swics-blue-accent);
 }

@@ -25,7 +25,7 @@
 		<div class="nav-links">
 			<a href="#home" class="active">Home</a>
 			<a href="#photos">Photos</a>
-			<a href="#partners">Partners</a>
+			<a href="#sponsors">Sponsors</a>
 			<a href="#schedule">Schedule</a>
 			<a href="#faq">FAQ</a>
 			<a href="#contact">Contact</a>
@@ -40,6 +40,28 @@
 	<header class="hero">
 		<svg class="hero-circuit hero-circuit-left" viewBox="0 0 800 340" aria-hidden="true" focusable="false"><g class="circuit-traces"><path d="M14 117H128L332 4"/><path d="M0 188H196L318 117H666"/><path d="M434 205H666"/><circle cx="400" cy="205" r="23"/><path d="M0 270H116"/><circle cx="150" cy="270" r="23"/></g><path class="circuit-pulse" d="M0 188H196L318 117H666" pathLength="100"/></svg>
 		<svg class="hero-circuit hero-circuit-right" viewBox="0 0 800 340" aria-hidden="true" focusable="false"><g class="circuit-traces"><path d="M192 75H456"/><circle cx="490" cy="75" r="23"/><path d="M88 152H334" stroke-linecap="round"/><path d="M546 152L652 90H800" stroke-linecap="round"/><circle cx="414" cy="230" r="23"/><path d="M448 230H552L694 145H784"/><circle cx="668" cy="270" r="23"/><path d="M702 270H800"/></g><path class="circuit-pulse" d="M448 230H552L694 145H784" pathLength="100"/></svg>
+		<!-- the W from the bridge banner, redrawn so it can fall apart and be rebuilt (see script.js).
+		     viewBox matches images/banner-bridge.png, and "xMidYMax slice" lines it up with the
+		     hero's "center bottom / cover" background at every screen size -->
+		<svg class="hero-w" id="hero-w" viewBox="0 0 3200 1550" preserveAspectRatio="xMidYMax slice" focusable="false">
+			<rect class="w-hit" x="1150" y="640" width="890" height="520" aria-hidden="true"><title>Knock the W down</title></rect>
+			<g aria-hidden="true">
+				<line class="w-piece w-strut" x1="1204.60" y1="728.26" x2="1386.39" y2="1098.07"/>
+				<line class="w-piece w-strut" x1="1373.77" y1="1098.07" x2="1602.96" y2="707.89"/>
+				<line class="w-piece w-strut" x1="1591.19" y1="707.89" x2="1801.84" y2="1097.34"/>
+				<line class="w-piece w-strut" x1="1790.32" y1="1097.34" x2="1972.91" y2="708.14"/>
+				<ellipse class="w-piece w-node" cx="1213.11" cy="728.26" rx="46.70" ry="43.21"/>
+				<ellipse class="w-piece w-node" cx="1382.36" cy="1098.07" rx="46.49" ry="43.39"/>
+				<ellipse class="w-piece w-node" cx="1595.26" cy="707.89" rx="46.76" ry="42.92"/>
+				<ellipse class="w-piece w-node" cx="1793.06" cy="1097.34" rx="46.51" ry="43.40"/>
+				<ellipse class="w-piece w-node" cx="1971.90" cy="708.14" rx="46.74" ry="43.18"/>
+			</g>
+			<g class="w-prompt" id="w-prompt" role="button" tabindex="-1" aria-label="Build the W back up">
+				<rect x="1285" y="842" width="620" height="96" rx="48"/>
+				<text x="1595" y="890"><tspan class="w-prompt-caret">&gt; </tspan><tspan class="w-prompt-text">click to build</tspan><tspan class="w-prompt-cursor">_</tspan></text>
+			</g>
+		</svg>
+
 		<div class="hero-top">
 			<h1 class="hero-title">Hack With SWiCS</h1>
 
@@ -208,21 +230,21 @@
 		</section>
 
 
-		<section class="band band-dark" id="partners">
+		<section class="band band-dark" id="sponsors">
 		<div class="band-inner">
 			<div class="heading">
-				<h1>Partners</h1>
+				<h1>Sponsors</h1>
 			</div>
 			<p class="intro">SWiCS is proud to partner with the following organisations and societies, who share our commitment to inclusivity. Huge thanks to them for making Hack With SWiCS possible!</p>
 			
-			<p class="email-us">Interested in supporting our inaugural event? Click the empty spot below to email us!</p>
+			<p class="email-us">Interested in supporting our inaugural event? <a class="link" href="mailto:womenincs@sheffield.ac.uk?subject=Hack%20With%20SWiCS%20%2727%20Sponsorship%3A%20%5BYour%20Organisation%5D">Email us</a> about sponsoring!</p>
 
-			<!-- sponsors & partners. to add one: copy a .logo-card into that row and change the link, label & image
-			     (a new sponsor can replace the "Your logo here" spot) -->
+			<!-- sponsors & partners. to add one: copy a .logo-card from the partners row into that row and change the link, label & image
+			     (sponsors aren't announced yet: replace the "Revealing soon..." placeholder once they are) -->
 			<div class="logo-group" role="group" aria-labelledby="sponsors-label">
 				<h3 class="logo-label" id="sponsors-label">Sponsored by</h3>
 				<div class="logo-grid logo-grid-sponsors">
-					<a class="logo-card logo-card-empty" href="mailto:womenincs@sheffield.ac.uk?subject=Hack%20With%20SWiCS%20%2727%20Sponsorship%3A%20%5BYour%20Organisation%5D" aria-label="Your logo here: email us about sponsoring">Your logo here</a>
+					<div class="logo-card logo-card-soon">Revealing soon...</div>
 				</div>
 			</div>
 
