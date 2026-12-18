@@ -347,7 +347,6 @@ main {
     fill: none;
     stroke: var(--bridge-light);
     stroke-width: 10;
-    stroke-linecap: round;
     stroke-dasharray: 6 200;
     stroke-dashoffset: 6;
     opacity: 0.75;
@@ -389,7 +388,6 @@ main {
 .w-strut {
     stroke: var(--bridge-light);
     stroke-width: 32;
-    stroke-linecap: round;
 }
 
 .w-node {
@@ -919,7 +917,6 @@ hr {
     fill: none;
     stroke: var(--bridge-beam);
     stroke-width: 6;
-    stroke-linecap: round;
     vector-effect: non-scaling-stroke;
 }
 

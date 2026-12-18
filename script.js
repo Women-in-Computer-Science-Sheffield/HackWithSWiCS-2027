@@ -205,8 +205,8 @@ if (bridgeTrack && bridgePrev && bridgeNext) {
         if (turn > 90) turn -= 180;
         if (turn < -90) turn += 180;
         const rad = (angle + turn) * Math.PI / 180;
-        // how far the strut reaches below its centre once lying at its resting angle (round caps)
-        const reach = (length / 2) * Math.abs(Math.sin(rad)) + STRUT_HALF_WIDTH;
+        // how far the strut reaches below its centre once lying at its resting angle (flat ends)
+        const reach = (length / 2) * Math.abs(Math.sin(rad)) + STRUT_HALF_WIDTH * Math.abs(Math.cos(rad));
         return { el, dx: STRUT_REST[i].x - (x1 + x2) / 2, dy: RAIL_TOP - reach - (y1 + y2) / 2, turn };
     });
 
